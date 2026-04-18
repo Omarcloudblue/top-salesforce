@@ -1,0 +1,116 @@
+<template>
+    <div class="landing">
+
+        <!-- ── Hero ── -->
+        <div class="hero">
+            <div class="hero-bg" style={heroBgStyle}></div>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <div class="hero-badge">&#9875; &nbsp; Servidor Privado Oficial &nbsp; &#9875;</div>
+                <h1 class="hero-title">TALES OF PIRATES</h1>
+                <p class="hero-sub">PKO v1.38 &nbsp;—&nbsp; The High Seas Await</p>
+                <div class="hero-divider">
+                    <div class="divider-line"></div>
+                    <span class="divider-icon">&#9876;</span>
+                    <div class="divider-line"></div>
+                </div>
+                <div class="hero-ctas">
+                    <a href={registerUrl} class="cta-btn cta-primary">&#9875; &nbsp; Crear Cuenta</a>
+                    <a href={downloadUrl} class="cta-btn cta-secondary">&#11015; &nbsp; Descargar Cliente</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Stats bar ── -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-icon">&#128100;</span>
+                <div>
+                    <span class="stat-value">{accountCount}</span>
+                    <span class="stat-label">Cuentas Registradas</span>
+                </div>
+            </div>
+            <div class="stat-sep"></div>
+            <div class="stat-item">
+                <span class="stat-icon">&#127758;</span>
+                <div>
+                    <span class="stat-value">PKO v1.38</span>
+                    <span class="stat-label">Versión del Servidor</span>
+                </div>
+            </div>
+            <div class="stat-sep"></div>
+            <div class="stat-item">
+                <span class="stat-icon">&#9875;</span>
+                <div>
+                    <span class="stat-value stat-online">EN LÍNEA</span>
+                    <span class="stat-label">Estado del Servidor</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Tasas del servidor ── -->
+        <div class="content-section">
+            <div class="section-header">
+                <div class="sh-line"></div>
+                <span class="sh-title">&#9876; &nbsp; Tasas del Servidor &nbsp; &#9876;</span>
+                <div class="sh-line"></div>
+            </div>
+            <div class="rates-grid">
+                <div class="rate-card">
+                    <div class="rate-icon">&#9889;</div>
+                    <div class="rate-value">x5</div>
+                    <div class="rate-label">Experiencia</div>
+                </div>
+                <div class="rate-card">
+                    <div class="rate-icon">&#128142;</div>
+                    <div class="rate-value">x3</div>
+                    <div class="rate-label">Drop de Items</div>
+                </div>
+                <div class="rate-card">
+                    <div class="rate-icon">&#128176;</div>
+                    <div class="rate-value">x3</div>
+                    <div class="rate-label">Drop de Gold</div>
+                </div>
+                <div class="rate-card">
+                    <div class="rate-icon">&#128737;</div>
+                    <div class="rate-value">PvP</div>
+                    <div class="rate-label">Habilitado</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Features ── -->
+        <div class="content-section features-section">
+            <div class="section-header">
+                <div class="sh-line"></div>
+                <span class="sh-title">&#9875; &nbsp; ¿Por qué unirte? &nbsp; &#9875;</span>
+                <div class="sh-line"></div>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">&#128295;</div>
+                    <h3 class="feature-title">Servidor Estable</h3>
+                    <p class="feature-desc">Servidor dedicado con uptime 24/7 y equipo de administración activo.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">&#127942;</div>
+                    <h3 class="feature-title">Eventos Regulares</h3>
+                    <p class="feature-desc">Eventos PvP, PvE y de temporada con premios exclusivos para los ganadores.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">&#128172;</div>
+                    <h3 class="feature-title">Comunidad Activa</h3>
+                    <p class="feature-desc">Únete a nuestra comunidad en Discord y juega con cientos de marineros.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── CTA final ── -->
+        <div class="join-section">
+            <h2 class="join-title">¿Listo para zarpar?</h2>
+            <p class="join-sub">Crea tu cuenta gratis y únete a la aventura</p>
+            <a href={registerUrl} class="cta-btn cta-primary cta-large">&#9875; &nbsp; UNIRSE A LA TRIPULACIÓN</a>
+        </div>
+
+    </div>
+</template>

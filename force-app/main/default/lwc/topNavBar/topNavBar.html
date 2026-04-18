@@ -1,0 +1,37 @@
+<template>
+    <nav class="tnav">
+        <div class="tnav-inner">
+
+            <!-- Logo -->
+            <a href={homeUrl} class="tnav-logo-link">
+                <img src={topLogoUrl} alt="Tales of Pirates" class="tnav-logo" />
+            </a>
+
+            <!-- Links desktop -->
+            <ul class="tnav-links">
+                <li><a href={homeUrl}     class={homeClass}>&#9875; Inicio</a></li>
+                <li><a href={registerUrl} class={registerClass}>&#128100; Registro</a></li>
+                <li><a href={rankingUrl}  class={rankingClass}>&#9878; Rankings</a></li>
+                <li><a href={downloadUrl} class="tnav-link tnav-download">&#11015; Descargar</a></li>
+                <li><a href={discordUrl}  class="tnav-link tnav-discord" target="_blank" rel="noopener">&#128172; Discord</a></li>
+            </ul>
+
+            <!-- Hamburger (mobile) -->
+            <button class={burgerClass} onclick={toggleMenu} aria-label="Abrir menú">
+                <span></span><span></span><span></span>
+            </button>
+
+        </div>
+
+        <!-- Menú móvil desplegable -->
+        <template lwc:if={menuOpen}>
+            <div class="tnav-mobile">
+                <a href={homeUrl}     class="tnav-ml"                onclick={closeMenu}>&#9875; Inicio</a>
+                <a href={registerUrl} class="tnav-ml tnav-ml-reg"    onclick={closeMenu}>&#128100; Registro</a>
+                <a href={rankingUrl}  class="tnav-ml"                onclick={closeMenu}>&#9878; Rankings</a>
+                <a href={downloadUrl} class="tnav-ml"                onclick={closeMenu}>&#11015; Descargar</a>
+                <a href={discordUrl}  class="tnav-ml tnav-ml-disc"   target="_blank" rel="noopener" onclick={closeMenu}>&#128172; Discord</a>
+            </div>
+        </template>
+    </nav>
+</template>

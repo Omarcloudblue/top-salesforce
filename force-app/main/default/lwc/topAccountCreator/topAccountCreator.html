@@ -1,0 +1,301 @@
+<template>
+    <div class="pirate-card">
+
+        <!-- Header -->
+        <div class="pirate-header">
+            <div class="header-bg" style={headerBgStyle}></div>
+            <div class="header-overlay"></div>
+            <div class="header-content">
+                <img src={topLogoUrl} alt="Tales of Pirates" class="top-logo" />
+                <p class="pirate-subtitle">&#9875; &nbsp; Crew Registration &nbsp; &#9875;</p>
+                <div class="header-divider">
+                    <div class="header-divider-line"></div>
+                    <span class="header-divider-icon">&#9876;</span>
+                    <div class="header-divider-line"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Layout de dos columnas -->
+        <div class="pirate-layout">
+
+            <!-- Columna izquierda: personaje -->
+            <div class="pirate-char-col">
+                <img src={topCharUrl} alt="Tales of Pirates Character" class="char-img" />
+                <div class="char-overlay"></div>
+            </div>
+
+            <!-- Columna derecha: formulario / flujo -->
+            <div class="pirate-body">
+
+                <!-- ══════════════════════════════════════════════════
+                     VISTA 1: Registro de cuenta
+                ══════════════════════════════════════════════════ -->
+                <template lwc:if={showForm}>
+
+                    <template lwc:if={errorMessage}>
+                        <div class="pirate-error">&#9888;&nbsp; {errorMessage}</div>
+                    </template>
+
+                    <div class="field-group">
+                        <label class="field-label" for="username">&#9875; &nbsp; Nombre de usuario</label>
+                        <input
+                            id="username"
+                            type="text"
+                            class="pirate-input"
+                            placeholder="Ej: CaptainBlack"
+                            value={username}
+                            maxlength="50"
+                            onchange={handleUsernameChange} />
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="password">&#9876; &nbsp; Contraseña</label>
+                        <input
+                            id="password"
+                            type="password"
+                            class="pirate-input"
+                            placeholder="Mínimo 4 caracteres"
+                            value={password}
+                            maxlength="50"
+                            onchange={handlePasswordChange} />
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="email">&#9993; &nbsp; Correo electrónico</label>
+                        <input
+                            id="email"
+                            type="email"
+                            class="pirate-input"
+                            placeholder="tu@correo.com"
+                            value={email}
+                            maxlength="50"
+                            onchange={handleEmailChange} />
+                    </div>
+
+                    <button class="pirate-btn" onclick={handleSubmit} disabled={isSubmitDisabled}>
+                        &#9875; &nbsp; UNIRSE A LA TRIPULACIÓN
+                    </button>
+
+                    <div class="forgot-link-row">
+                        <button class="forgot-link" onclick={handleShowForgot}>
+                            &#128273; &nbsp; ¿Olvidaste tu contraseña?
+                        </button>
+                    </div>
+
+                </template>
+
+                <!-- Loading -->
+                <template lwc:if={isLoading}>
+                    <div class="pirate-loading">
+                        <span class="loading-anchor">&#9875;</span>
+                        <p class="loading-text">Un momento, marinero...</p>
+                    </div>
+                </template>
+
+                <!-- Éxito de registro -->
+                <template lwc:if={successMessage}>
+                    <div class="pirate-success">
+                        <div class="success-icon">&#127869;</div>
+                        <h2 class="success-title">¡Bienvenido a bordo!</h2>
+                        <p class="success-text">
+                            <strong>{createdUsername}</strong> ya forma parte de la tripulación.
+                        </p>
+                        <div class="email-note">
+                            &#9993;&nbsp; Revisa tu correo — te enviamos tus datos de acceso.
+                        </div>
+                        <button class="pirate-btn-secondary" onclick={handleReset}>
+                            &#43; &nbsp; Registrar otro marinero
+                        </button>
+                    </div>
+                </template>
+
+                <!-- ══════════════════════════════════════════════════
+                     VISTA 2: Forgot — Paso 1 (ingresar username)
+                ══════════════════════════════════════════════════ -->
+                <template lwc:if={isViewForgotStep1}>
+                    <template lwc:if={isLoading}>
+                        <div class="pirate-loading">
+                            <span class="loading-anchor">&#9875;</span>
+                            <p class="loading-text">Buscando al marinero...</p>
+                        </div>
+                    </template>
+
+                    <template lwc:if={isNotLoading}>
+                        <div class="forgot-header">
+                            <div class="forgot-icon">&#128273;</div>
+                            <h3 class="forgot-title">RECUPERAR CONTRASEÑA</h3>
+                            <p class="forgot-subtitle">Ingresa tu nombre de usuario y te enviaremos un código al correo registrado.</p>
+                        </div>
+
+                        <template lwc:if={errorMessage}>
+                            <div class="pirate-error">&#9888;&nbsp; {errorMessage}</div>
+                        </template>
+
+                        <div class="field-group">
+                            <label class="field-label" for="forgotUsername">&#9875; &nbsp; Nombre de usuario</label>
+                            <input
+                                id="forgotUsername"
+                                type="text"
+                                class="pirate-input"
+                                placeholder="Tu nombre de usuario"
+                                value={forgotUsername}
+                                maxlength="50"
+                                onchange={handleForgotUsernameChange} />
+                        </div>
+
+                        <button class="pirate-btn" onclick={handleRequestOtp} disabled={isForgotStep1Disabled}>
+                            &#9993; &nbsp; ENVIAR CÓDIGO
+                        </button>
+
+                        <div class="forgot-link-row">
+                            <button class="forgot-link" onclick={handleBackToRegister}>
+                                &#8592; &nbsp; Volver al registro
+                            </button>
+                        </div>
+                    </template>
+                </template>
+
+                <!-- ══════════════════════════════════════════════════
+                     VISTA 3: Forgot — Paso 2 (ingresar OTP)
+                ══════════════════════════════════════════════════ -->
+                <template lwc:if={isViewForgotStep2}>
+                    <template lwc:if={isLoading}>
+                        <div class="pirate-loading">
+                            <span class="loading-anchor">&#9875;</span>
+                            <p class="loading-text">Verificando código...</p>
+                        </div>
+                    </template>
+
+                    <template lwc:if={isNotLoading}>
+                        <div class="forgot-header">
+                            <div class="forgot-icon">&#9993;</div>
+                            <h3 class="forgot-title">CÓDIGO ENVIADO</h3>
+                            <p class="forgot-subtitle">
+                                Enviamos un código de 6 dígitos a
+                                <strong class="masked-email">{forgotMaskedEmail}</strong>.
+                                Expira en 5 minutos.
+                            </p>
+                        </div>
+
+                        <template lwc:if={errorMessage}>
+                            <div class="pirate-error">&#9888;&nbsp; {errorMessage}</div>
+                        </template>
+
+                        <div class="field-group">
+                            <label class="field-label" for="forgotOtp">&#128273; &nbsp; Código de verificación</label>
+                            <input
+                                id="forgotOtp"
+                                type="text"
+                                class="pirate-input otp-input"
+                                placeholder="000000"
+                                value={forgotOtp}
+                                maxlength="6"
+                                inputmode="numeric"
+                                onchange={handleOtpChange} />
+                        </div>
+
+                        <button class="pirate-btn" onclick={handleVerifyOtp} disabled={isForgotStep2Disabled}>
+                            &#9989; &nbsp; VERIFICAR CÓDIGO
+                        </button>
+
+                        <div class="forgot-link-row">
+                            <button class="forgot-link" onclick={handleResendOtp}>
+                                &#8635; &nbsp; Reenviar código
+                            </button>
+                        </div>
+                        <div class="forgot-link-row" style="margin-top:4px;">
+                            <button class="forgot-link" onclick={handleBackToRegister}>
+                                &#8592; &nbsp; Volver al registro
+                            </button>
+                        </div>
+                    </template>
+                </template>
+
+                <!-- ══════════════════════════════════════════════════
+                     VISTA 4: Forgot — Paso 3 (nueva contraseña)
+                ══════════════════════════════════════════════════ -->
+                <template lwc:if={isViewForgotStep3}>
+                    <template lwc:if={isLoading}>
+                        <div class="pirate-loading">
+                            <span class="loading-anchor">&#9875;</span>
+                            <p class="loading-text">Actualizando contraseña...</p>
+                        </div>
+                    </template>
+
+                    <template lwc:if={isNotLoading}>
+                        <div class="forgot-header">
+                            <div class="forgot-icon">&#128274;</div>
+                            <h3 class="forgot-title">NUEVA CONTRASEÑA</h3>
+                            <p class="forgot-subtitle">Elige una contraseña segura para tu cuenta.</p>
+                        </div>
+
+                        <template lwc:if={errorMessage}>
+                            <div class="pirate-error">&#9888;&nbsp; {errorMessage}</div>
+                        </template>
+
+                        <div class="field-group">
+                            <label class="field-label" for="newPassword">&#9876; &nbsp; Nueva contraseña</label>
+                            <input
+                                id="newPassword"
+                                type="password"
+                                class="pirate-input"
+                                placeholder="Mínimo 4 caracteres"
+                                value={newPassword}
+                                maxlength="50"
+                                onchange={handleNewPasswordChange} />
+                        </div>
+
+                        <div class="field-group">
+                            <label class="field-label" for="confirmPassword">&#9876; &nbsp; Confirmar contraseña</label>
+                            <input
+                                id="confirmPassword"
+                                type="password"
+                                class="pirate-input"
+                                placeholder="Repite la contraseña"
+                                value={confirmPassword}
+                                maxlength="50"
+                                onchange={handleConfirmPasswordChange} />
+                        </div>
+
+                        <button class="pirate-btn" onclick={handleResetPassword} disabled={isForgotStep3Disabled}>
+                            &#9875; &nbsp; GUARDAR CONTRASEÑA
+                        </button>
+
+                        <div class="forgot-link-row">
+                            <button class="forgot-link" onclick={handleBackToRegister}>
+                                &#8592; &nbsp; Volver al registro
+                            </button>
+                        </div>
+                    </template>
+                </template>
+
+                <!-- ══════════════════════════════════════════════════
+                     VISTA 5: Forgot — Éxito
+                ══════════════════════════════════════════════════ -->
+                <template lwc:if={isViewForgotSuccess}>
+                    <div class="pirate-success">
+                        <div class="success-icon">&#9989;</div>
+                        <h2 class="success-title">¡Contraseña actualizada!</h2>
+                        <p class="success-text">
+                            La contraseña de <strong>{forgotUsername}</strong> ha sido restablecida exitosamente.
+                        </p>
+                        <div class="email-note">
+                            &#9875;&nbsp; Ya puedes iniciar sesión con tu nueva contraseña.
+                        </div>
+                        <button class="pirate-btn" onclick={handleForgotSuccess}>
+                            &#9875; &nbsp; IR AL REGISTRO
+                        </button>
+                    </div>
+                </template>
+
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="pirate-footer">
+            <p class="pirate-footer-text">&#9875; &nbsp; Tales of Pirates — The High Seas Await &nbsp; &#9875;</p>
+        </div>
+
+    </div>
+</template>

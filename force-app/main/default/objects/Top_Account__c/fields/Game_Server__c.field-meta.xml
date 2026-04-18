@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Game_Server__c</fullName>
+    <label>Game Server</label>
+    <type>Text</type>
+    <length>100</length>
+    <required>false</required>
+    <defaultValue>&apos;Tales of Pirates — Shard 1&apos;</defaultValue>
+</CustomField>
